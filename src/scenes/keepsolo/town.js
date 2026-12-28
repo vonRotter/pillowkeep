@@ -403,7 +403,7 @@ export const TownMixin = {
   },
 
   /**
-   * The hero played an emote (core/emotes.js): townsfolk nearby turn and answer with the same move a moment
+   * The hero played an emote: townsfolk nearby turn and answer with the same move a moment
    * later (hearts, a wave back, a dance along, a giggle).
    */
   townReact(kind) {

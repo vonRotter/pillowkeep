@@ -37,8 +37,8 @@ npm test         # every test in headless Chromium; npm test -- keep for one fil
 ```
 
 - `src/main.js` starts the game. `src/scenes/keepsolo.js` and `src/scenes/keepsolo/` are the game (its first lines say what
-  is where). `src/scenes/keep.js` and `src/scenes/keep/` are the co-op keep it grew out of: the floors, the grumbles, and
-  two of the bosses are used from there, and it cannot be started here.
+  is where). `src/scenes/keep/` is the dungeon's basics: the floors, the rooms, the
+  grumbles, and two of the bosses.
 - `src/core/shell.js` is what stands round it: drawing, input, the pause menu, saving. `src/core/couch.js` is the link with
   Couch. The rest of `src/core/` are the shared basics. They came from Couch and are this game's own copy now.
 

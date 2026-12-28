@@ -98,7 +98,7 @@ export class KeepSoloScene extends MiniGame {
     this.live = null; // the floor waiting behind the town portal: { world, at }
     this.lootRates = LOOT; // keep/foes.js reads the gear drop chances from here
     this.hud = new Hud(this);
-    // emotes in town ([EMOTE]: Y or G): the townsfolk nearby react (core/emotes.js)
+    // emotes in town ([EMOTE]: Y or G): the townsfolk nearby react
     this.emotes = new Emotes(this, { onEmote: (p, kind) => this.townReact(kind) });
     this.initControl();
     this.cls = this.data.last;
@@ -405,7 +405,7 @@ export class KeepSoloScene extends MiniGame {
 
   /**
    * The tutorial (core/tutorial.js): the first card ("Show me how" / "I know how to play", asked once per
-   * profile), then one control at a time in a box above the HUD, each when it is useful (ONBOARDING.md), for
+   * profile), then one control at a time in a box above the HUD, each when it is useful (core/tutorial.js), for
    * the input the hero is played with (the mouse once it is used, else the gamepad or the keyboard keys):
    * attack when a grumble is near, the class move when a charger or a thrower is near, a potion when health
    * first drops to half, picking up when an item first drops, a skill when one is first ready. A step whose

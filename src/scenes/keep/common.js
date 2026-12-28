@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { sharedGeo } from '../../core/palette.js';
 
-// Shared constants and little mesh helpers for Pillow Keep (keep.js and keep/*.js).
+// Shared constants and little mesh helpers for Pillow Keep.
 
 export const CELL = 2; // world size of one map tile
 export const WALL_H = 1.5;

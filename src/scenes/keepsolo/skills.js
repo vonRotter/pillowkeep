@@ -90,7 +90,7 @@ export const SkillMixin = {
     if (e.st.powers.has('bubble') && this.cls !== 'wizard' && Math.random() < 0.15) this.shoot(e, 'bubble', 0, 0);
   },
 
-  /** Make a shot (keep.js updateShots moves it and hits things). */
+  /** Make a shot (keep/rooms.js updateShots moves it and hits things). */
   shoot(e, kind, angOff, dmg, { pierce = 0, life = 1, homing = false, snooze = 0 } = {}) {
     const a = Math.atan2(e.fx, e.fz) + angOff;
     const dx = Math.sin(a), dz = Math.cos(a);
@@ -113,7 +113,7 @@ export const SkillMixin = {
       m.add(mesh(sph(0.08), toon(COLORS.white), -0.14, 0.14, 0.24, false));
       range = 11;
     } else if (kind === 'storm' || kind === 'bolt') {
-      // Storm bubbles and soap bolts bonk instead of trapping ("note" shots in keep.js deal damage).
+      // Storm bubbles and soap bolts bonk instead of trapping ("note" shots in keep/rooms.js deal damage).
       const bolt = kind === 'bolt';
       m = mesh(sph(bolt ? 0.32 : 0.26, 14, 10), toon(bolt ? 0x7fd8ff : 0x9ff0ff, { transparent: true, opacity: bolt ? 0.8 : 0.6 }), 0, 0, 0, false);
       if (bolt) m.add(mesh(sph(0.09), toon(COLORS.white), -0.1, 0.12, 0.2, false));

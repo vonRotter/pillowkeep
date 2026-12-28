@@ -17,7 +17,7 @@ export const SONGS = {
   arcade: { bpm: 120, root: 62, chords: [0, 7, 5, 9], seed: 88, lead: 'square' }, // the Game Hall's classic games
 };
 
-// Calm island tracks (the solo island, src/scenes/solo/soundscape.js picks one): one per time of day, and a
+// Calm island tracks (the island's): one per time of day, and a
 // winter version of each (slower, higher, with soft bells). calm: no hi-hats, half-note bass, sparse melody.
 const ISLAND_TRACKS = {
   morning: { bpm: 84, root: 62, chords: [0, 5, 7, 5], seed: 101, lead: 'triangle' },
@@ -155,7 +155,7 @@ export class AudioEngine {
       case 'join': [0, 4, 7].forEach((n, i) => this.tone(NOTE(67 + n), 0.12, { type: 'triangle', vol: 0.14, delay: i * 0.05 })); break;
       case 'leave': [7, 4, 0].forEach((n, i) => this.tone(NOTE(67 + n), 0.12, { type: 'triangle', vol: 0.12, delay: i * 0.05 })); break;
       case 'select': this.tone(NOTE(79), 0.08, { type: 'triangle', vol: 0.12 }); break;
-      // emotes (core/emotes.js): soft and short, so a few players at once stay friendly
+      // emotes: soft and short, so a few players at once stay friendly
       case 'emoteHeart': [0, 4, 9].forEach((n, i) => this.tone(NOTE(79 + n), 0.22, { type: 'sine', vol: 0.1, delay: i * 0.09, attack: 0.02 })); break;
       case 'emoteWave': this.tone(NOTE(76) * r, 0.1, { type: 'triangle', vol: 0.11, slide: 1.25 }); this.tone(NOTE(81) * r, 0.16, { type: 'triangle', vol: 0.1, delay: 0.12, slide: 0.9 }); break;
       case 'emoteDance': [0, 7, 4, 12, 7].forEach((n, i) => this.tone(NOTE(72 + n), 0.09, { type: 'square', vol: 0.045, delay: i * 0.11 })); break;
