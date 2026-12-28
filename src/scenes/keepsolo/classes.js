@@ -1,4 +1,4 @@
-import { SLOTS, STATS, statsOf, implicitOf, meetsReq } from './items.js';
+import { SLOTS, STATS, statsOf, meetsReq } from './items.js';
 
 // The three heroes of Pillow Keep Solo: base numbers, the four hero stats (Strength, Dexterity,
 // Magic, Vitality), the skill trees, and how a hero's numbers come together from class, level,
@@ -210,8 +210,3 @@ export function compareItem(cls, hero, item, D) {
 /** Is it noticeably better? (a little margin so swapping back and forth never flips) */
 export const isBetter = (delta) => typeof delta === 'number' && delta > 0.005;
 
-/** The main number of an item, e.g. for sorting. */
-export function mainValue(item) {
-  const k = implicitOf(item.slot, item.cls);
-  return statsOf(item)[k] || 0;
-}

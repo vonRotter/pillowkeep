@@ -8,16 +8,11 @@ import { findPath } from './path.js';
 
 // What the hero does (mixed into the scene): the [A] attack, the [B] move and the four [C] skills
 // of each class, plus the skill effects that last a while (feather rain, owl friend, bubble bomb,
-// snooze cloud, bubble storm). Shots use the co-op Pillow Keep's shot logic (keep.js updateShots).
+// snooze cloud, bubble storm). The shots fly in keep/rooms.js updateShots.
 
 const SHOT = { arrow: 19, big: 22, bubble: 11, storm: 9, feather: 13, bolt: 16 };
 
 export const SkillMixin = {
-  /** keep/foes.js asks about co-op skills (Pop Splash); the solo heroes have their own skills. */
-  hasSkill() {
-    return false;
-  },
-
   /** Damage of one hit (lucky hits count double). */
   rollDmg(e, k = 1) {
     let d = e.st.dmg * k * (e.cheerT > 0 ? 1.5 : 1);

@@ -94,11 +94,10 @@ export const MonsterMixin = {
 
   /** Turn a fresh grumble into a champion or unique with modifiers. */
   makeSpecial(g, type, mods, name) {
-    g.trait = null; // the co-op elite traits are not used here
     g.speed = g.type.speed;
     g.mods = mods;
     g[type] = true;
-    let hp = this.foeHp(g.kind, false, null) * (type === 'unique' ? 6 : 3.2);
+    let hp = this.foeHp(g.kind) * (type === 'unique' ? 6 : 3.2);
     if (mods.includes('tough')) hp *= 1.7;
     if (mods.includes('fast')) g.speed *= 1.5;
     g.hp = g.max = hp;

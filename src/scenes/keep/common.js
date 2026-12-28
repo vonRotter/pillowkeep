@@ -9,11 +9,6 @@ export const WALL_H = 1.5;
 export const PR = 0.42; // player radius
 export const GR = 0.4; // grumble radius (times its size)
 export const SPEED = 6;
-export const CLASSES = ['knight', 'archer', 'wizard', 'bard'];
-export const GLYPH = { knight: '♜', archer: '➶', wizard: '✦', bard: '♪' };
-// Diablo-style rarity colors: white (cozy), blue (magic), gold (legendary).
-export const RARITY_CSS = ['#f4f1ea', '#4c8dff', '#ffb400'];
-export const RARITY_HEX = [0xf4f1ea, 0x4c8dff, 0xffb400];
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const angDiff = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));

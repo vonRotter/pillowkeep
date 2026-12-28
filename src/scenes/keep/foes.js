@@ -7,8 +7,6 @@ import { esc } from '../../core/ui.js';
 import { PR, GR, angDiff, clamp, mesh, sph, rbox, cone } from './common.js';
 
 // Gear drop chances in co-op. A scene can set its own `lootRates` (Pillow Keep Solo does).
-export const COOP_LOOT_RATES = { grumble: 0.015, nest: 0.25, elite: 1 };
-
 
 // Grumbles of Pillow Keep: still harmless fuzzballs (a touch only makes you yawn), but now in
 // several kinds you learn to read:
@@ -16,7 +14,7 @@ export const COOP_LOOT_RATES = { grumble: 0.015, nest: 0.25, elite: 1 };
 //   charger  (orange, horns) stops, paints a line on the floor, then dashes along it; dizzy after
 //   thrower  (green, holds a pillow) keeps its distance and lobs pillows: a growing circle shows where
 //   shield   (blue, big cushion) blocks bonks from the front; hit it from the side or behind
-//   elite    any kind, bigger, golden aura and a name, with a trait (swift, tough, sleepy, splitter)
+//   elite    any kind, bigger, with a golden aura (keepsolo/monsters.js gives it a name and modifiers)
 // They sleep in rooms until you come close, and nests keep sending more until fluffed.
 
 export const TYPES = {
@@ -27,8 +25,6 @@ export const TYPES = {
 };
 // Extra looks for kinds a scene adds to TYPES (Pillow Keep Solo, keepsolo/more.js): kind -> fn(group).
 export const LOOKS = {};
-const TRAITS = ['swift', 'tough', 'sleepy', 'splitter'];
-const NAMES = ['Grumbo', 'Mopsy', 'Snorkel', 'Bramble', 'Puddle', 'Waffles', 'Noodle', 'Biscuit', 'Fuzzlebert', 'Pickles', 'Dumpling', 'Mumble'];
 // Which kinds nests send, by depth.
 const MIX = [
   { basic: 0.75, charger: 0.25 },
@@ -86,23 +82,15 @@ function makeFoeMesh(kind, color, elite) {
   return g;
 }
 
-/** Methods mixed into KeepScene (`this` = the scene). */
+/** Methods mixed into KeepSoloScene (`this` = the scene). */
 export const FoeMixin = {
-  foeHp(kind, elite, trait) {
-    const n = this.ents.length, d = this.floorIndex;
-    let hp = (1 + 1.1 * d) * TYPES[kind].hp * (1 + 0.12 * (n - 1));
-    if (elite) hp *= 4 * (trait === 'tough' ? 1.8 : 1) * (1 + 0.15 * (n - 1));
-    return hp * (this.dare === 'tough' ? 1.7 : 1);
-  },
-
   /**
    * Spawn a grumble. nest: the nest it belongs to (or null); kind: see TYPES; opts.idle: waits
-   * until a player comes close; opts.elite: make it an elite with a name and a trait.
+   * until a player comes close; opts.elite: make it an elite.
    */
   spawnGrumble(x, z, nest, kind = 'basic', color = null, opts = {}) {
     const type = TYPES[kind];
     const elite = !!opts.elite;
-    const trait = elite ? TRAITS[Math.floor(Math.random() * TRAITS.length)] : null;
     const g = makeFoeMesh(kind, color ?? type.color ?? this.theme.grumble, elite);
     const bubble = mesh(sph(0.72, 18, 12), toon(0xbfe9ff, { transparent: true, opacity: 0.45 }), 0, 0.45, 0, false);
     bubble.add(mesh(sph(0.12), toon(COLORS.white), -0.3, 0.3, 0.45, false));
@@ -118,15 +106,14 @@ export const FoeMixin = {
       }
     }
     this.level.add(g);
-    const hp = this.foeHp(kind, elite, trait);
+    const hp = this.foeHp(kind);
     const gr = {
-      g, bubble, kind, type, elite, trait, x: sx, z: sz, vx: 0, vz: 0, kx: 0, kz: 0, state: opts.idle ? 'idle' : 'pop', t: 0,
+      g, bubble, kind, type, elite, x: sx, z: sz, vx: 0, vz: 0, kx: 0, kz: 0, state: opts.idle ? 'idle' : 'pop', t: 0,
       hp, max: hp, size: elite ? 1.4 : kind === 'shield' ? 1.1 : 1, nest, hitCd: 0.6, wx: sx, wz: sz, wanderT: 0, y: 0,
       phase: Math.random() * 6, yaw: Math.random() * Math.PI * 2, actCd: 1.5 + Math.random() * 1.5, pack: opts.pack || null, auraT: 0,
-      speed: (this.foePace?.(type.speed) ?? type.speed) * (trait === 'swift' ? 1.4 : 1),
+      speed: (this.foePace?.(type.speed) ?? type.speed),
     };
     if (elite) {
-      gr.name = t('keep.eliteName', { name: NAMES[Math.floor(Math.random() * NAMES.length)], trait: t(`keep.trait.${trait}`) });
       gr.label = this.game.ui.label('label');
       gr.label.style.fontSize = 'clamp(11px, 1vw, 16px)';
       gr.label.style.color = '#ffb400';
@@ -242,7 +229,7 @@ export const FoeMixin = {
     for (let i = 0; i < 3; i++) this.spawnStarFx(nest.x, 1, nest.z);
     for (let i = 0; i < 4; i++) this.spawnItem('coin', nest.x, nest.z, true);
     if (Math.random() < 0.4) this.spawnItem('snack', nest.x, nest.z, true);
-    if (Math.random() < (this.lootRates || COOP_LOOT_RATES).nest) this.dropLoot(nest.x, nest.z, 'nest');
+    if (Math.random() < this.lootRates.nest) this.dropLoot(nest.x, nest.z, 'nest');
     this.gainXp(12 + 3 * this.floorIndex, nest.x, nest.z);
     this.floater(t('keep.nest'), new THREE.Vector3(nest.x, 2.2, nest.z), by ? by.p.css : '#ff4f9a', 1.2);
     this.game.audio.play('star');
@@ -273,7 +260,7 @@ export const FoeMixin = {
     if (g.state === 'bubble') { this.popBubble(g, by); return true; }
     if (g.state === 'idle') this.wakePack(g);
     g.hp -= dmg * (g.state === 'dizzy' ? 1.5 : 1);
-    if (!(g.elite && g.trait === 'bouncy')) { g.kx += kx; g.kz += kz; }
+    g.kx += kx; g.kz += kz;
     if (g.hp <= 0) this.fluffGrumble(g, by);
     else { this.game.audio.play('bump'); g.flash = 0.2; }
     return true;
@@ -289,19 +276,14 @@ export const FoeMixin = {
     this.game.audio.play('trap');
   },
 
-  /** Popping a bubbled grumble is a big bonk (Pop Splash: it also bonks the ones around it). */
+  /** Popping a bubbled grumble is a big bonk . */
   popBubble(g, by) {
     g.state = 'walk';
     g.bubble.visible = false;
     const dmg = (by ? by.st.dmg : 1) * 4;
     this.puffs.burst(new THREE.Vector3(g.x, 0.9, g.z), 0xbfe9ff, { count: 8, size: 0.4, life: 0.5, speed: 3 });
     this.game.audio.play('pop');
-    const splash = by && this.hasSkill(by, 'splash');
     this.hitGrumble(g, dmg, by);
-    if (splash) {
-      for (const o of [...this.grumbles]) if (o !== g && !o.dead && Math.hypot(o.x - g.x, o.z - g.z) < 2.6) this.hitGrumble(o, dmg * 0.5, by);
-      this.addFx('ring', g.x, g.z, { color: 0xbfe9ff, from: 0.4, to: 2.6, life: 0.35 });
-    }
   },
 
   wakePack(g) {
@@ -333,10 +315,9 @@ export const FoeMixin = {
     for (let i = 0; i < coins; i++) this.spawnItem('coin', g.x, g.z, true);
     this.gainXp((3 + this.floorIndex) * g.type.xp * (g.elite ? 6 : 1), g.x, g.z);
     if (g.elite) {
-      if (Math.random() < (this.lootRates || COOP_LOOT_RATES).elite) this.dropLoot(g.x, g.z, 'elite', 1);
+      if (Math.random() < this.lootRates.elite) this.dropLoot(g.x, g.z, 'elite', 1);
       if (Math.random() < 0.6) this.spawnItem('snack', g.x, g.z, true);
-      if (g.trait === 'splitter') for (let i = 0; i < 2; i++) this.spawnGrumble(g.x + (i ? 0.8 : -0.8), g.z, null, 'basic');
-    } else if (Math.random() < (this.lootRates || COOP_LOOT_RATES).grumble) this.dropLoot(g.x, g.z, 'grumble');
+    } else if (Math.random() < this.lootRates.grumble) this.dropLoot(g.x, g.z, 'grumble');
   },
 
   /** Multi-source BFS from every awake player: grumbles walk downhill on this field. */
@@ -503,15 +484,6 @@ export const FoeMixin = {
               g.hitCd = 1.2;
               g.kx += ex / (ed || 1) * 7; g.kz += ez / (ed || 1) * 7;
               this.addYawn(e, g.type.yawn * yawnK * (g.elite ? 1.25 : 1));
-            }
-          }
-          // Sleepy elites make everyone near them yawn a little.
-          if (g.elite && g.trait === 'sleepy') {
-            g.auraT -= dt;
-            if (g.auraT <= 0) {
-              g.auraT = 1.6;
-              for (const e of this.ents) if (e.state === 'walk' && Math.hypot(e.x - g.x, e.z - g.z) < 3.2) this.addYawn(e, 0.1);
-              this.addFx('ring', g.x, g.z, { color: 0xc9a8ff, from: 0.5, to: 3.2, life: 0.5 });
             }
           }
         }

@@ -3,12 +3,12 @@ import { COLORS, toon, sharedGeo } from '../../core/palette.js';
 import { makeStar } from '../../core/world.js';
 import { darken } from '../../core/character.js';
 import { mesh, sph, cyl, cone } from '../keep/common.js';
-import { buildWeapon, buildHat, buildCape } from '../keep/loot.js';
+import { buildWeapon, buildHat, buildCape } from '../keep/gearlooks.js';
 import { RARITY_HEX } from './items.js';
 
 // Looks of Pillow Keep Solo gear: what the hero wears (pillow, bow or wand in the hand, a shield,
 // quiver or bubble orb, hat, cape-armor and slippers) and the little models of drops on the floor.
-// The co-op Pillow Keep's pillow, wand, hat and cape models (keep/loot.js) are reused.
+// The pillow, wand, hat, and cape models are in keep/gearlooks.js.
 
 const look = (item) => ({ ...item, rarity: Math.min(2, item.rarity), cls: item.cls });
 const main = (item) => toon(item.rarity === 0 ? 0xfff3e6 : RARITY_HEX[item.rarity], { emissive: item.rarity >= 2 ? 0x3a2600 : 0 });
@@ -169,7 +169,3 @@ export function dressHero(e, gear, baseHat) {
   for (const f of ch.feet) f.material = gear.boots ? main(gear.boots) : toon(darken(e.color, 0.65));
 }
 
-/** A pillow-shaped bonk wave for skills (shared ring geometry). */
-export function featherRing() {
-  return sharedGeo('ksFeatherRing', () => new THREE.RingGeometry(0.85, 1, 40));
-}

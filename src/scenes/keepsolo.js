@@ -7,9 +7,10 @@ import { SONGS } from '../core/audio.js';
 import { t, tFor, addStrings } from '../core/i18n.js';
 import { esc } from '../core/ui.js';
 import { say } from '../core/voice.js';
-import { KeepScene } from './keep.js';
 import { PR, GR, SPEED, clamp, mesh } from './keep/common.js';
 import { FoeMixin } from './keep/foes.js';
+import { RoomMixin } from './keep/rooms.js';
+import './keep/strings.js';
 import './keepsolo/strings.js';
 import './keepsolo/strings2.js';
 import { loadKeepSolo, saveKeepSolo } from './keepsolo/save.js';
@@ -43,9 +44,8 @@ import { Emotes } from '../core/emotes.js';
 //   tap [C]: the chosen skill (or pick up the item you stand on) · hold [C]: menu (skills, potion,
 //   town portal, bag)
 //
-// The dungeon reuses the co-op Pillow Keep: its floor generator (keep/dungeon.js), grumbles
-// (keep/foes.js), telegraphed boss attacks (keep/hazards.js), Big Teddy and the Sleepy Sheep
-// (keep/bosses.js), and some world methods of KeepScene, borrowed below.
+// The dungeon's basics are in keep/: the floor generator (dungeon.js), the rooms (rooms.js), grumbles (foes.js),
+// boss attacks drawn on the floor first (hazards.js), and Big Teddy and the Sleepy Sheep (bosses.js).
 //
 // Code: keepsolo/acts.js (acts, plans, difficulty, quests), classes.js (heroes, skills, stats),
 // skills.js (attacks and skills), items.js (gear), world.js (floors and loot), town.js (Pillowby and
@@ -59,11 +59,6 @@ SONGS.keepDeep ??= { bpm: 122, root: 57, chords: [0, 8, 5, 7], seed: 377, lead: 
 const TILT = 1.0;
 const HOLD_C = 0.3; // seconds of [C] before the menu opens
 const NO_INPUT = { x: 0, y: 0, a: false, b: false, c: false, aPressed: false, bPressed: false, cPressed: false, stepX: 0, stepY: 0 };
-
-// World methods borrowed from the co-op KeepScene (they only use the world fields, see world.js).
-const BORROW = ['cx', 'cz', 'tileC', 'tileR', 'cell', 'walkable', 'walkableAt', 'buildTiles', 'buildDoors', 'buildStairs', 'buildDecor', 'makeChest',
-  'moveCircle', 'pushOut', 'pushRound', 'inArc', 'swing', 'updateShots', 'doorNear', 'chestNear', 'unlock', 'updateDoorsAndChests', 'addFx',
-  'spawnStarFx', 'updateFx', 'floater', 'updateFloaters', 'updateLamps', 'inStairs', 'bossBar'];
 
 // Help me play: an act boss that the hero fainted at a few times can be skipped (it gives up)
 addStrings({
@@ -268,7 +263,7 @@ export class KeepSoloScene extends MiniGame {
     this.dirty = true;
   }
 
-  /** Grumble touches, thrown pillows and boss attacks land here (the co-op keep calls it a yawn). */
+  /** Grumble touches, thrown pillows and boss attacks land here. */
   addYawn(e, amount) {
     if (e.state !== 'walk' || e.inv > 0 || this.kind !== 'dungeon' || this.moving) return false;
     let dmg = amount * foeHitAt(this.D) * (1 - armorCut(e.st.armor, this.D));
@@ -952,7 +947,6 @@ export class KeepSoloScene extends MiniGame {
   }
 }
 
-Object.assign(KeepSoloScene.prototype, FoeMixin, WorldMixin, TownMixin, SkillMixin, ControlMixin, HeroMixin, LightMixin, MonsterMixin);
-for (const k of BORROW) Object.defineProperty(KeepSoloScene.prototype, k, Object.getOwnPropertyDescriptor(KeepScene.prototype, k));
+Object.assign(KeepSoloScene.prototype, FoeMixin, WorldMixin, TownMixin, SkillMixin, ControlMixin, HeroMixin, LightMixin, MonsterMixin, RoomMixin);
 // the newest layer goes on last: it wraps some of the methods above
 Object.assign(KeepSoloScene.prototype, { areaHit: SkillMixin.hitArea, baseRollDmg: SkillMixin.rollDmg }, KeepMore);

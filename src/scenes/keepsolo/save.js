@@ -21,7 +21,6 @@ import { Grid, packInto } from './grid.js';
 // migrateHero(): nothing is ever thrown away.
 
 export const BELT_SLOTS = 8;
-export const DIFF_COUNT = 3;
 
 const tierRec = () => ({ reached: 0, bosses: new Array(ACT_COUNT).fill(false), deepBest: 0 });
 

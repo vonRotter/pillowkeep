@@ -515,7 +515,7 @@ export const WorldMixin = {
     this.saveNow();
   },
 
-  /** Grumbles count for quests; plain ones drop gear a little more often than in co-op. */
+  /** Grumbles count for quests. */
   fluffGrumble(g, by) {
     if (g.dead) return;
     FoeMixin.fluffGrumble.call(this, g, by); // gear: LOOT rates via this.lootRates (keep/foes.js)
@@ -549,12 +549,9 @@ export const WorldMixin = {
     if (!was && nest.done) this.hs.stats.nests++;
   },
 
-  /** Grumble health grows with the difficulty (keep/foes.js gives the kind and elite factors). */
-  foeHp(kind, elite, trait) {
-    const T = TYPES[kind]?.hp || 1;
-    let hp = foeHpAt(this.D) * T;
-    if (elite) hp *= 5 * (trait === 'tough' ? 1.6 : 1);
-    return hp;
+  /** Grumble health grows with the difficulty (champions and uniques: monsters.js). */
+  foeHp(kind) {
+    return foeHpAt(this.D) * (TYPES[kind]?.hp || 1);
   },
 
   gainXp(amount) {

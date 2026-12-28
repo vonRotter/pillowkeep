@@ -217,10 +217,6 @@ export class AudioEngine {
     if (!this.timer) this.timer = setInterval(() => this.schedule(), 40);
   }
 
-  stopMusic() {
-    this.song = null;
-  }
-
   /**
    * Ambience: levels { waves, wind, rain, snow, cafe, under, birds, crickets } from 0 to 1 (missing: 0), times
    * opts.level (the island's ambience setting). Call it a few times a second; layers glide to their level.
@@ -273,17 +269,6 @@ export class AudioEngine {
     }
     if (L.cafe > 0.05 && due('clink', 5 / L.cafe)) this.tone(1900 + Math.random() * 900, 0.12, { type: 'sine', vol: 0.025 * L.cafe, slide: 1.02, bus });
     if (L.under > 0.05 && due('bubble', 1.6 / L.under)) this.tone(300 + Math.random() * 300, 0.18, { type: 'sine', vol: 0.05 * L.under, slide: 2.4, bus });
-  }
-
-  /** No ambience (leaving the island or the dive). */
-  stopAmbience() {
-    this.setAmbience({});
-    if (!this.amb) return;
-    const A = this.amb;
-    this.amb = null;
-    const t0 = this.ctx.currentTime;
-    A.bus.gain.setTargetAtTime(0.0001, t0, 0.3);
-    setTimeout(() => { for (const l of Object.values(A.layers)) { try { l.src.stop(); } catch { /* stopped */ } } A.bus.disconnect(); }, 2000);
   }
 
   schedule() {

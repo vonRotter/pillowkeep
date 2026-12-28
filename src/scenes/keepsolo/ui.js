@@ -2,7 +2,7 @@ import { t, tFor } from '../../core/i18n.js';
 import { esc } from '../../core/ui.js';
 import { say } from '../../core/voice.js';
 import { RARITY_TEXT, RARITY_CSS, itemName, statLines, baseName, STATS, statsOf, reqOf, sellValue } from './items.js';
-import { CLASS_IDS, B_MOVE, GLYPH, CLASS_COLOR, TREE, skillDef, manaCost, isBetter, armorCut, xpNeed, STAT_IDS } from './classes.js';
+import { CLASS_IDS, B_MOVE, GLYPH, CLASS_COLOR, TREE, skillDef, manaCost, isBetter, armorCut, xpNeed } from './classes.js';
 import { ACT_FLOORS, isDeep, deepDepth } from './acts.js';
 
 // Pillow Keep Solo HTML overlay: the HUD (health, potions, level, skills, coins), the item cards

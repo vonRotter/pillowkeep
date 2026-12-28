@@ -75,11 +75,6 @@ export function playerWants(game, p, id) {
   return wantsTutorial(game, [p], id);
 }
 
-/** First-time tips (short toasts and signs, not a whole tutorial): on unless everyone turned tutorials off. */
-export function tipsOn(game, players = game?.roster?.players) {
-  return idsFor(game, players).some((sid) => profileSettings(sid).tutorials !== false);
-}
-
 /** Tutorial `id` was done (or skipped) by these players: it is not shown to them again. */
 export function markTutorial(game, players, id, skipped = false) {
   for (const sid of idsFor(game, players)) {

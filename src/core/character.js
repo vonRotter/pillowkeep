@@ -170,11 +170,6 @@ export class Character {
     this.targetYaw = Math.atan2(dx, dz);
   }
 
-  /** For side-view games: -1 left, +1 right, turned partly toward the camera. */
-  faceSide(dir) {
-    this.targetYaw = dir >= 0 ? 0.9 : -0.9;
-  }
-
   update(dt, { moving = 0, grounded = true, vy = 0 } = {}) {
     this.walk += dt * (6 + 10 * moving);
     const bob = grounded ? Math.abs(Math.sin(this.walk)) * 0.07 * moving : 0;

@@ -5,7 +5,7 @@ import { t, addStrings } from '../../core/i18n.js';
 import { esc } from '../../core/ui.js';
 import { CELL, WALL_H, PR, GR, mesh, sph, cyl, cone, bx, rbox, rng, fadeMat } from '../keep/common.js';
 import { FoeMixin, TYPES, LOOKS, pickKind } from '../keep/foes.js';
-import { KeepScene } from '../keep.js';
+import { RoomMixin } from '../keep/rooms.js';
 import { WorldMixin } from './world.js';
 import { ACT_FLOORS, actOf, isDeep, foeHpAt } from './acts.js';
 
@@ -541,7 +541,7 @@ export const KeepMore = {
   // ---------------------------------------------------------------- hits land on the new things too
 
   swing(e, rad, half, dmg, push) {
-    KeepScene.prototype.swing.call(this, e, rad, half, dmg, push);
+    RoomMixin.swing.call(this, e, rad, half, dmg, push);
     if (!this.more) return;
     for (const j of this.more.jars) if (!j.done && this.inArc(e, j.x, j.z, rad + j.r, half)) this.breakJar(j);
     const s = this.more.secret;
@@ -567,7 +567,7 @@ export const KeepMore = {
         }
       }
     }
-    KeepScene.prototype.updateShots.call(this, dt);
+    RoomMixin.updateShots.call(this, dt);
   },
 
   hitGrumble(g, dmg, by, kx = 0, kz = 0, from = null) {

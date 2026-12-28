@@ -1,6 +1,6 @@
 import { getLang } from './i18n.js';
 import { pickVoices, voiceFor, speakerInfo } from './voices.js';
-import { babble, stopBabble, babbling } from './babble.js';
+import { babble, stopBabble } from './babble.js';
 
 // Read-aloud for game text, using the browser's own voices. A choice of each
 // profile, changed in the pause menu. Stays quiet when the device has no voice for the
@@ -23,7 +23,6 @@ let audio = null; // the game's AudioEngine (babble plays on its sfx bus)
 let voices = [];
 let cache = null; // { key, picked }
 let chain = 0; // bumps on every new say(): stale queued parts stop
-let chainBusy = false;
 
 /** The last things said (newest last): { text, speaker, type, mode: 'tts' | 'babble' | 'silent', voice, pitch, rate }. */
 export const voiceLog = [];
@@ -95,11 +94,9 @@ export function say(text, opts = {}) {
     for (const s of steps) if (s.mode === 'tts') speakNow(s);
     return true;
   }
-  // babble in between: one part after the other
-  chainBusy = true;
   const next = (i) => {
     if (run !== chain) return;
-    if (i >= steps.length) { chainBusy = false; return; }
+    if (i >= steps.length) return;
     const s = steps[i];
     if (s.mode === 'babble') {
       const secs = babble(audio, s.text, s.type, s.seed);
@@ -175,15 +172,8 @@ function log(e) {
   if (voiceLog.length > 60) voiceLog.shift();
 }
 
-/** True while the browser is still reading something aloud (or a character still babbles). */
-export function isSpeaking() {
-  try { if (window.speechSynthesis?.speaking) return true; } catch { /* no speech */ }
-  return chainBusy || babbling(audio);
-}
-
 export function stopVoice() {
   chain++;
-  chainBusy = false;
   stopBabble();
   try { window.speechSynthesis?.cancel(); } catch { /* nothing to stop */ }
 }

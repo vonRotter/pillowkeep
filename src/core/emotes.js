@@ -112,8 +112,6 @@ export class Emotes {
 
   get game() { return this.host.game; }
 
-  isOpen(p) { return !!this.wheels.get(p)?.open; }
-  anyOpen() { for (const w of this.wheels.values()) if (w.open) return true; return false; }
 
   /**
    * One player's emote input this frame (call before the scene reads that player's input).
@@ -265,11 +263,6 @@ export class Emotes {
     if (f.arm) f.arm.removeFromParent();
     if (ch.pivot) { ch.pivot.rotation.z = 0; if (f.kind === 'laugh') ch.pivot.rotation.x = 0; }
     this.fx.delete(ch);
-  }
-
-  /** Little hearts at a spot (an animal, a crab): a reaction without a bean. */
-  heartsAt(pos, n = 3) {
-    for (let i = 0; i < n; i++) this.addHeart(pos, i, 0.55, i * 0.18);
   }
 
   /** A floating text over a spot ("ha ha", a note): kind 'text' or 'note'. */

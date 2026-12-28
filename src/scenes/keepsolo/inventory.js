@@ -559,9 +559,4 @@ export class GridPanel {
   }
 }
 
-/** For tests and the [C] pick-up: is there room in the bag for this item? */
-export function bagRoom(hs, it) {
-  return !!new Grid(hs.bag, BAG_W, BAG_H).spot(it);
-}
-
 export { BELT_SLOTS };

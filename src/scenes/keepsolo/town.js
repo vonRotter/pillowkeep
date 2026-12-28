@@ -7,7 +7,7 @@ import { esc } from '../../core/ui.js';
 import { say } from '../../core/voice.js';
 import { CELL, mesh, sph, rbox, bx, cyl, cone } from '../keep/common.js';
 import { Hazards } from '../keep/hazards.js';
-import { Nav, skillIcon, slotIcon, whereText } from './ui.js';
+import { Nav, skillIcon, whereText } from './ui.js';
 import { ACTS, ACT_FLOORS, ACT_COUNT, DEEP_START, DEEP_BOSS_EVERY, isDeep, questProgress, questDone, makeQuest } from './acts.js';
 import { rollItem, rollRarity, SLOTS, itemName } from './items.js';
 import { setDifficulty, beatTier } from './save.js';
@@ -520,7 +520,6 @@ export class QuestPanel {
     this.el.className = 'ks-panel';
     scene.hud.layer.appendChild(this.el);
     this.render();
-    const q = scene.hs.quests[0];
   }
 
   render() {

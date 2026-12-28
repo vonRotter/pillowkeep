@@ -21,7 +21,6 @@ export const STASH_W = 14, STASH_H = 10; // the stash chest grid (shared by the 
 export const MAX_PLUS = 5;
 export const USES = ['hp', 'mp', 'tp', 'id']; // red potion, blue potion, Town Portal scroll, Identify scroll
 
-export const RARITY = ['common', 'magic', 'rare', 'legendary'];
 // Bright colors for the world (with a dark outline) and darker ones for text on light panels.
 export const RARITY_CSS = ['#f4f1ea', '#5a9bff', '#ffd23f', '#ff9a2e'];
 export const RARITY_TEXT = ['#6b6380', '#2f6fe0', '#b88a00', '#e06a00'];

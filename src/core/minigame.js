@@ -56,19 +56,4 @@ export class MiniGame extends BaseScene {
       });
     }
   }
-
-  /** Options for restarting this exact game from the pause menu. */
-  retryOptions() {
-    return { key: this.key };
-  }
-
-  /** Call from update(); returns true while the results screen is up. */
-  updateResults(dt) {
-    if (this.state !== 'results') return false;
-    this.resultsDelay -= dt;
-    if (this.resultsDelay <= 0 && this.game.input.anyAPressed(this.players.map((p) => p.deviceId))) {
-      this.game.goHub(this.key);
-    }
-    return true;
-  }
 }

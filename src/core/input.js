@@ -319,15 +319,4 @@ export class Input {
   get(id) {
     return this.devices.get(id);
   }
-
-  /** Devices that pressed A this frame. */
-  joinRequests() {
-    const out = [];
-    for (const d of this.devices.values()) if (d.aPressed) out.push(d);
-    return out;
-  }
-
-  anyAPressed(ids) {
-    return ids.some((id) => this.devices.get(id)?.aPressed);
-  }
 }

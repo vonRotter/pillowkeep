@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { COLORS } from '../../core/palette.js';
 import { t, tFor } from '../../core/i18n.js';
-import { BAG_W, BAG_H, STASH_W, STASH_H, useItem, meetsReq, reqOf, itemName, RARITY_CSS } from './items.js';
+import { BAG_W, BAG_H, useItem, meetsReq, reqOf, itemName, RARITY_CSS } from './items.js';
 import { Grid } from './grid.js';
-import { TREE, B_MOVE, STAT_IDS, STAT_POINTS, SKILL_POINTS, skillDef, canRaise } from './classes.js';
+import { B_MOVE, STAT_IDS, STAT_POINTS, SKILL_POINTS, skillDef, canRaise } from './classes.js';
 import { BELT_SLOTS } from './save.js';
 
 // The hero's Diablo-style kit (mixed into the scene): mana, the hotbar (right mouse button and
@@ -108,7 +108,6 @@ export const HeroMixin = {
   },
 
   bagGrid() { return new Grid(this.hs.bag, BAG_W, BAG_H); },
-  stashGrid() { return new Grid(this.data.stash, STASH_W, STASH_H); },
 
   newUse(use) { return useItem(use); },
 
@@ -280,7 +279,6 @@ export const HeroMixin = {
     const hs = this.hs;
     hs.statPts += STAT_POINTS;
     hs.skillPts += SKILL_POINTS;
-    const opens = TREE[this.cls].filter((s) => s.lv === hs.level).map((s) => t(`ks.skill.${s.id}`));
     const sub = tFor(this.player, this.isPad() ? 'ks.levelPtsPad' : 'ks.levelPts', { n: STAT_POINTS });
     this.game.ui.banner(t('ks.levelUp', { n: hs.level }), sub, 2200);
   },

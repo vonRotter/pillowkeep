@@ -19,22 +19,14 @@ import { rng } from './common.js';
 // and corridors run on fixed lanes (the macro-cell borders) so they can never cross each other.
 // verifyFloor() replays the keys-and-doors walk on the finished map as a final check.
 
-export const FLOOR_PLAN = [
-  { mx: 3, my: 3, locks: 1, nests: 3, chests: 2, elites: 1, packs: 4 },
-  { mx: 4, my: 3, locks: 1, nests: 5, chests: 3, elites: 2, packs: 6 },
-  { mx: 3, my: 2, locks: 1, nests: 3, chests: 2, elites: 1, packs: 4, arena: 'teddy' },
-  { mx: 4, my: 3, locks: 2, nests: 6, chests: 3, elites: 3, packs: 8 },
-  { mx: 3, my: 2, locks: 2, nests: 4, chests: 2, elites: 2, packs: 5, arena: 'sheep' },
-];
-
 const SX = 13, SY = 11; // macro cell size in tiles
 const AH = 15; // rows taken by the boss arena on arena floors
 
 /**
  * Builds floor `depth` (0-based) from a seed. Retries with the next seed until the check passes.
- * `plan` defaults to the co-op FLOOR_PLAN entry; Pillow Keep Solo passes its own plans.
+ * `plan`: { mx, my, locks, nests, chests, elites, packs, arena } (keepsolo/acts.js).
  */
-export function generateFloor(depth, seed, plan = FLOOR_PLAN[depth]) {
+export function generateFloor(depth, seed, plan) {
   for (let k = 0; k < 40; k++) {
     const f = tryGenerate(plan, (seed + k * 7919) >>> 0);
     if (f && verifyFloor(f.map).ok) return f;
