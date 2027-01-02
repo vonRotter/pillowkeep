@@ -142,7 +142,7 @@ export class KeepSoloScene extends MiniGame {
     }
     const p = this.player;
     const color = p?.color ?? CLASSES[this.cls].color;
-    const ch = new Character(color, { hat: p?.hat ?? CLASSES[this.cls].hat });
+    const ch = new Character(color, { hat: p?.hat ?? CLASSES[this.cls].hat, animal: p?.animal });
     this.scene.add(ch.group);
     const hand = new THREE.Group(); hand.position.set(0, 0.5, 0); ch.pivot.add(hand);
     const off = new THREE.Group(); off.position.set(0, 0, 0); ch.pivot.add(off);
